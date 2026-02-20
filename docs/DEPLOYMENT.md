@@ -3,8 +3,28 @@
 ## Prerequisites
 
 - Node.js 18+
+- GitHub account
 - Vercel account
 - Supabase account
+
+## 0. Push to GitHub
+
+### Create a new repository on GitHub
+
+1. Go to [github.com/new](https://github.com/new)
+2. Create a new repo (e.g. `hb-ecosystem`) – **do not** add README, .gitignore, or license
+3. Copy the repo URL (e.g. `https://github.com/YOUR_USERNAME/hb-ecosystem.git`)
+
+### Push your code
+
+```bash
+cd c:\Users\milky\OneDrive\Desktop\HB
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` and `YOUR_REPO_NAME` with your GitHub username and repo name.
 
 ## 1. Supabase Setup
 
@@ -27,6 +47,7 @@ Or run SQL manually:
    - `supabase/migrations/00001_initial_schema.sql`
    - `supabase/migrations/00002_rls_policies.sql`
    - `supabase/migrations/00003_storage_and_auth.sql`
+   - `supabase/migrations/00004_startup_media_and_investor_access.sql`
 
 ### Auth
 
