@@ -36,9 +36,13 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key`}
     );
   }
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (user) redirect('/dashboard');
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) redirect('/dashboard');
+  } catch {
+    // Supabase unreachable — show landing page anyway
+  }
 
   return (
     <div className="min-h-screen relative flex flex-col items-center justify-center p-8 overflow-hidden bg-startup">
